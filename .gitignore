@@ -1,0 +1,22 @@
+# OS files
+.DS_Store
+
+# Source materials stay out of the repo
+/materials/
+/Materials/
+/Travel/
+*.docx
+
+# Drafts kept outside site/ (guard in case they are copied in)
+INVENTORY.md
+SITE_DRAFT.md
+
+# Original photos, video, and audio (web copies use .jpg, .png, .mp4). Git on macOS ignores case, so these also match uppercase names.
+*.jpeg
+*.heic
+*.mov
+*.m4a
+KakaoTalk_*
+
+# Local tooling
+.claude/
