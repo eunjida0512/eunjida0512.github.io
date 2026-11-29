@@ -219,6 +219,7 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 .gallery img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; transition: transform 0.2s ease; }
 .gallery a:hover img { transform: scale(1.03); }
 .gallery a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.gallery time { display: block; margin-top: 4px; font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .lightbox { border: 0; padding: 0; background: transparent; max-width: 100vw; max-height: 100vh; width: 100vw; height: 100vh; }
 .lightbox::backdrop { background: rgba(10, 12, 16, 0.92); }

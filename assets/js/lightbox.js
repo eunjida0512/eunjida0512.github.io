@@ -15,7 +15,7 @@
     var thumb = link.querySelector('img');
     img.src = link.getAttribute('href');
     img.alt = thumb.alt;
-    caption.textContent = link.dataset.caption + ' · ' + (current + 1) + ' / ' + links.length;
+    caption.textContent = link.dataset.caption + (link.dataset.date ? ' · ' + link.dataset.date : '') + ' · ' + (current + 1) + ' / ' + links.length;
   }
 
   links.forEach(function (link, i) {
