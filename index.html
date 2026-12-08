@@ -25,7 +25,7 @@
 
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-  <link rel="stylesheet" href="assets/css/style.css?v=2">
+  <link rel="stylesheet" href="assets/css/style.css?v=3">
 
   <script type="application/ld+json">
   {
@@ -150,28 +150,57 @@
         </details>
       </article>
 
-      <!-- Card 2: ROB 560 Cat-Righting Robot -->
-      <article class="card">
+      <!-- Card 2: ROB 560 FlexRight -->
+      <article class="card has-wide-media">
+        <figure class="card-media-wide">
+          <video class="autoplay-video" autoplay muted loop playsinline controls preload="metadata" width="1280" height="720"
+                 poster="assets/img/flexright-design-poster.jpg"
+                 aria-label="CAD animation of FlexRight showing its two body segments, the bent shaft, the servo, and the electronics">
+            <source src="assets/video/flexright_design.mp4" type="video/mp4">
+            <a href="assets/video/flexright_design.mp4">FlexRight CAD video (MP4)</a>
+          </video>
+          <figcaption>CAD model of FlexRight: two body segments joined by a shaft with a 60° bend, turned by one servo and supported by two bearings.</figcaption>
+        </figure>
         <div class="card-body">
-          <h3>Cat-Righting Robot</h3>
-          <p class="meta">Oct 2026 – present · ROB 560 Bioinspired Robotics, University of Michigan</p>
-          <p>A two-segment robot that twists its halves against each other with a single servo, inspired by how a falling cat turns over with no external torque.</p>
+          <h3>FlexRight: A Cat-Inspired Self-Righting Robot</h3>
+          <p class="meta">Oct 2026 – Dec 2026 · ROB 560 Bioinspired Robotics, University of Michigan</p>
+          <p>FlexRight is a two-segment robot inspired by how a falling cat turns over. When the front segment is tilted, one servo turns the rear segment back to level after a short delay. This reproduces the cat's front-first, rear-second sequence at a speed you can see.</p>
           <dl class="facts">
-            <dt>Role</dt><dd>Dynamics, modeling, and control in a four-member team</dd>
-            <dt>Status</dt><dd>In progress</dd>
+            <dt>Role</dt><dd>Proposed the concept, wrote all bench-test firmware, and ran the success-rate evaluation in a four-member team</dd>
+            <dt>Result</dt><dd>Righted the rear segment in 24 of 30 bench trials (10/10 at 30°, 10/10 at 60°, 4/10 at 90°)</dd>
+            <dt>Status</dt><dd>Completed</dd>
+            <dt>Tools</dt><dd>Arduino (C++), IMU sensor fusion (complementary filter), servo position feedback, 3D printing</dd>
           </dl>
+          <p class="card-links"><a class="button" href="https://youtu.be/nAQhhEYh3iE" target="_blank" rel="noopener">Watch the 5-min pitch video</a></p>
         </div>
         <details class="card-details">
-          <summary aria-label="Details: Cat-Righting Robot">Details</summary>
+          <summary aria-label="Details: FlexRight: A Cat-Inspired Self-Righting Robot">Details</summary>
           <div class="details-body">
             <h4>Background</h4>
-            <p>A falling cat bends its spine and turns its front and rear halves in opposite directions. Its total angular momentum stays at zero, yet its body still turns over.</p>
-            <h4>Process</h4>
-            <p>Two 3D-printed body segments are joined by a Feetech STS3215 bus servo, driven by an Arduino Nano Every through a Waveshare bus servo adapter. Instead of drop tests, we fix one segment and let the servo rotate the other.</p>
+            <p>A falling cat bends its spine and turns its front and rear halves in opposite directions, so it can turn over with no external torque. Higurashi et al. (2026, <em>The Anatomical Record</em>) found that the thoracic spine twists easily while the lumbar spine is stiff, and that the front half turns first and the rear half follows.</p>
+            <h4>Design</h4>
+            <p>Two 3D-printed segments, each with two legs, are joined by one bent shaft that acts as the spine. A DFRobot SER0044 servo (270° range, PWM control, analog position feedback) turns the shaft, and two bearings carry the landing loads. An Arduino Nano Every and an Adafruit LSM6DSOX IMU run on a 4×AA battery pack, with no cable attached.</p>
+            <h4>Bench test</h4>
+            <p>Instead of drop tests, Part 1 (the segment with the IMU) is held and tilted by hand. When its tilt passes 20°, the controller waits 1.5 s and then the servo turns Part 2 back to level. The delay is a firmware setting that slows the cat's front-first, rear-second order so it can be seen.</p>
+            <h4>Result</h4>
+            <ul>
+              <li>A trial counted as a success when Part 2 returned to within ±5° of level within 3 s after the delay, with the servo not at its limit.</li>
+              <li>10 of 10 trials at 30°, 10 of 10 at 60°, and 4 of 10 at 90° (24 of 30 overall).</li>
+              <li>Limitation: because of where the servo is mounted, it can correct only about 80° in one direction. All five 90° trials in that direction stopped at the servo limit.</li>
+              <li>Future direction: a search-and-rescue robot that can enter tight spaces such as collapsed buildings.</li>
+            </ul>
+            <figure class="inline-figure">
+              <a href="assets/img/flexright-eval2.png" target="_blank" rel="noopener"><img src="assets/img/flexright-eval2.png" width="1200" height="676" loading="lazy"
+                   alt="Bar chart of Evaluation 2. At 30 and 60 degrees of tilt, 5 of 5 trials succeeded in each direction. At 90 degrees, 4 of 5 succeeded clockwise and 0 of 5 counterclockwise, where all five failed at the servo limit."></a>
+              <figcaption>Evaluation 2: success rate by tilt angle and direction, 30 trials.</figcaption>
+            </figure>
             <h4>My contribution</h4>
             <ul>
-              <li>I work on the dynamics model and control. I analyzed angular momentum conservation for the two-segment body, including how unequal segment inertia changes how far each half turns.</li>
-              <li>Wrote the bench-test firmware for the IMU and servo.</li>
+              <li>Proposed the cat-righting concept, which the team chose as the final project.</li>
+              <li>Wrote all bench-test firmware for the Arduino Nano Every: tilt estimation from the LSM6DSOX IMU, servo feedback calibration, and delayed-righting control.</li>
+              <li>Designed and ran Evaluation 2 (success rate at 30°, 60°, and 90°) and made the plots.</li>
+              <li>Wrote the biology background, the analogy check, and the success-rate scene of the final video.</li>
+              <li>With the team: mechanical design, 3D printing, assembly, and the 5-minute pitch video.</li>
             </ul>
           </div>
         </details>
@@ -184,8 +213,9 @@
                  poster="assets/img/prosthetic-hand-poster.jpg"
                  aria-label="Video of the 3D-printed prosthetic hand bending its fingers in response to Bluetooth commands">
             <source src="assets/video/prosthetic-hand.mp4" type="video/mp4">
-            <a href="assets/video/prosthetic-hand.mp4">Watch the prosthetic hand video (MP4)</a>
+            <a href="assets/video/prosthetic-hand.mp4">Prosthetic hand video (MP4)</a>
           </video>
+          <figcaption>Prosthetic hand prototype running a preset finger motion.</figcaption>
         </figure>
         <div class="card-body">
           <h3>Arduino-Controlled Prosthetic Hand</h3>
@@ -346,8 +376,9 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>© 2026 Eunji Jung · Last updated November 2026</p>
+      <p>© 2026 Eunji Jung · Last updated December 2026</p>
     </div>
   </footer>
+  <script src="assets/js/motion.js?v=1" defer></script>
 </body>
 </html>

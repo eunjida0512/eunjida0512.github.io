@@ -114,8 +114,13 @@ section { padding-top: 56px; }
   grid-template-columns: 1fr;
 }
 .card.has-media { grid-template-columns: 300px 1fr; }
-.card-media { margin: 0; background: var(--bg-soft); display: flex; align-items: center; justify-content: center; border-right: 1px solid var(--line); }
+.card-media { margin: 0; background: var(--bg-soft); display: flex; flex-direction: column; align-items: stretch; justify-content: center; border-right: 1px solid var(--line); }
 .card-media img, .card-media video { width: 100%; }
+.card-media figcaption { margin: 0; padding: 8px 12px 10px; font-size: 0.8rem; }
+.card-media-wide { grid-column: 1 / -1; margin: 0; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+.card-media-wide video { width: 100%; }
+.card-media-wide figcaption { margin: 0; padding: 8px 22px 10px; }
+.card-links { margin: 2px 0 14px; }
 .card-body { padding: 20px 22px 6px; }
 .card h3 { font-size: 1.12rem; font-weight: 650; }
 .meta { color: var(--muted); font-size: 0.9rem; margin: 3px 0 10px; }
@@ -197,6 +202,7 @@ figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
 
   .card.has-media { grid-template-columns: 1fr; }
   .card-media { border-right: 0; border-bottom: 1px solid var(--line); }
+  .card-media-wide figcaption { padding: 8px 16px 10px; }
   .card-body { padding: 16px 16px 4px; }
   .card-details summary { padding: 11px 16px; }
   .details-body { padding: 4px 16px 16px; }
