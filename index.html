@@ -110,42 +110,54 @@
       <h2 id="research-title" class="section-title">Research &amp; Projects</h2>
 
       <!-- Card 1: ME 568 ILC -->
-      <article class="card has-media">
-        <figure class="card-media">
-          <img src="assets/img/ilc-learning-curves.png" width="900" height="630" loading="lazy"
-               alt="Plot of RMS lateral error versus pass number for four learning gains. With gain 0.10 the error falls from about 80 mm to below 0.1 mm within 10 passes. Gain 0.40 diverges.">
+      <article class="card has-wide-media">
+        <figure class="card-media-wide">
+          <video class="autoplay-video" autoplay muted loop playsinline controls preload="metadata" width="1280" height="720"
+                 poster="assets/img/ilc-anim-poster.jpg"
+                 aria-label="Animation of a car driving the same curved road 20 times while the learned steering and the RMS lateral error after each pass are plotted">
+            <source src="assets/video/ilc_lane_keeping.mp4" type="video/mp4">
+            <a href="assets/video/ilc_lane_keeping.mp4">Lane keeping animation (MP4)</a>
+          </video>
+          <figcaption>Animation from the final video: the same road at 20 m/s, driven 20 times without noise. Starting from an LQR without curvature feedforward, ILC learns the steering from the error of the previous pass.</figcaption>
         </figure>
         <div class="card-body">
-          <h3>Iterative Learning Control for Lane Keeping</h3>
-          <p class="meta">Sep 2026 – present · ME 568 Vehicle Control Systems, University of Michigan</p>
-          <p>Adding learning from previous passes to an LQR lane-keeping controller, and testing whether the learned steering still works when the speed changes. Simulation study in MATLAB.</p>
+          <h3>Iterative Learning Control for Lane Keeping on a Repeated Road Segment</h3>
+          <p class="meta">Sep 2026 – Dec 2026 · ME 568 Vehicle Control Systems, University of Michigan</p>
+          <p>A lane keeping controller based on LQR leaves a repeatable lateral error on curves, and a curvature feedforward computed from the vehicle model removes most of it. This simulation study asks what iterative learning control (ILC) adds on top of that feedforward on a road that is driven repeatedly.</p>
           <dl class="facts">
-            <dt>Role</dt><dd>Individual project</dd>
-            <dt>Result</dt><dd>In noise-free simulation, RMS lateral error fell from 81.6 mm with LQR alone to 0.039 mm after 20 passes</dd>
+            <dt>Role</dt><dd>Individual project. Led all modeling, controller design, and simulation</dd>
+            <dt>Result</dt><dd>With 20% tire stiffness error, a new speed on every pass, and 2 cm position noise, learning reduced the RMS lateral error from 3.52 mm to 2.29 mm</dd>
+            <dt>Status</dt><dd>Completed (final report, Dec 2026)</dd>
+            <dt>Tools</dt><dd>MATLAB R2024b (Control System, Signal Processing, and Optimization Toolboxes)</dd>
           </dl>
+          <p class="card-links"><a class="button" href="https://youtu.be/fk6YkhC39pY" target="_blank" rel="noopener">Watch the 5-min video</a></p>
         </div>
         <details class="card-details">
-          <summary aria-label="Details: Iterative Learning Control for Lane Keeping">Details</summary>
+          <summary aria-label="Details: Iterative Learning Control for Lane Keeping on a Repeated Road Segment">Details</summary>
           <div class="details-body">
             <h4>Background</h4>
-            <p>Under state feedback alone, a vehicle on a curve keeps a small lateral error, and the error appears at the same place every time it drives the same road. Iterative learning control (ILC) uses the error from the previous pass to adjust the steering on the next one.</p>
-            <h4>Process</h4>
-            <p>I modeled the vehicle as a linear bicycle model in road-relative error coordinates. A discrete-time LQR designed at 20 m/s is the baseline, and a filtered PD-type ILC update adds a learned feedforward steering input. The vehicle repeats a 240 m road with a 150 m radius curve. I then tested the learned steering at other speeds, with speed changing within a pass, and with up to ±20% error in tire cornering stiffness.</p>
-            <figure class="inline-figure">
-              <img src="assets/img/ilc-comparison.png" width="900" height="1095" loading="lazy"
-                   alt="Three stacked plots over time: road curvature, lateral error, and steering angle. Lateral error reaches about 13 cm with LQR alone and is near zero by pass 5 and pass 20.">
-              <figcaption>Road curvature, lateral error, and steering angle for LQR alone and after learning.</figcaption>
-            </figure>
+            <p>Many vehicles drive the same route repeatedly, so the error of one pass can correct the steering on the next. The question here is what this adds once a model-based curvature feedforward is already in place.</p>
+            <h4>Method</h4>
+            <p>A filtered PD-type ILC with a steering memory indexed by distance and normalized by speed, compared with LQR plus feedforward, LQI plus feedforward, and an MPC with road preview. The integral weight and the learning gain were tuned on a separate condition. All controllers were tested with identical noise on 10 seeds, on a 240 m road segment and a 5 km route, with linear and nonlinear (Pacejka) tire models.</p>
             <h4>Result</h4>
             <ul>
-              <li>At 20 m/s, the RMS lateral error dropped from 81.6 mm to 0.17 mm after 5 passes and 0.039 mm after 20 passes.</li>
-              <li>Storing the learned steering by distance along the road and scaling it by the steady-state steering at the new speed kept the maximum error below 0.8 cm from 12 to 28 m/s. LQR alone gave 8.8 to 20.5 cm.</li>
-              <li>When the speed profile changed on every pass, learning with a distance-indexed memory did not settle. A speed-normalized memory reduced the mean RMS error to 0.29 mm.</li>
-              <li>With cornering stiffness off by up to ±20%, learning still converged in every tested case.</li>
-              <li>Next steps: measurement noise tests and the final report (December 2026).</li>
+              <li>Tire stiffness off by 20% and a new speed on every pass, 2 cm noise: 2.29 mm with learning versus 3.52 mm for the best baseline (LQI plus feedforward). The seed ranges do not overlap.</li>
+              <li>Nonlinear tires, from 0.40 g of lateral acceleration: 2.42 versus 4.77 mm.</li>
             </ul>
+            <figure class="inline-figure">
+              <a href="assets/img/ilc-noise-rms.png" target="_blank" rel="noopener"><img src="assets/img/ilc-noise-rms.png" width="974" height="893" loading="lazy"
+                   alt="Two log-scale plots of RMS lateral error versus position noise of 0, 2, and 10 cm for six controllers. In the right plot, with tire stiffness error and a new speed on every pass, the two LQR plus feedforward plus ILC lines stay below LQI plus feedforward, LQR plus feedforward, and MPC at 0 and 2 cm."></a>
+              <figcaption>RMS lateral error versus the noise on the measured lateral position for the tuned controllers, for the nominal car and for tire stiffness error with a new speed on every pass (mean and range over 10 seeds).</figcaption>
+            </figure>
+            <figure class="inline-figure">
+              <a href="assets/img/ilc-kinematic-vs-dynamic.png" target="_blank" rel="noopener"><img src="assets/img/ilc-kinematic-vs-dynamic.png" width="965" height="638" loading="lazy"
+                   alt="Log-scale plot of RMS lateral error over 20 passes. The kinematic model with a plain memory falls to about 0.02 mm and stays there. The dynamic model with a plain memory stays between about 2 and 10 mm."></a>
+              <figcaption>Without noise and with a different speed on every pass, a plain distance-indexed memory converges for a kinematic vehicle model but not for the dynamic one.</figcaption>
+            </figure>
+            <h4>Conclusion</h4>
+            <p>When the model is accurate, the curvature feedforward is enough. Learning added value when the tire model was wrong and the speed changed between passes, and at high lateral acceleration on nonlinear tires, but only with RTK-level localization. ILC is best used as a small-gain correction on top of a curvature feedforward, not as a replacement for it. A repeated measurement bias is learned as a real error, so learning also needs an unbiased position reference.</p>
             <h4>My contribution</h4>
-            <p>All modeling, controller design, simulation, and analysis.</p>
+            <p>All modeling, controller design, and simulation.</p>
           </div>
         </details>
       </article>
